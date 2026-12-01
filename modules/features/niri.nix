@@ -25,7 +25,7 @@ window-rules = [
     opacity = 0.85;
   }
   {
-    matches = [ { app-id = "^org\\.gnome\\.Nautilus$"; } ];
+    matches = [ { app-id = "^Nautilus$"; } ];
     opacity = 0.97;
   }
 ];
@@ -68,9 +68,9 @@ binds = {
 	  "Mod+Space".spawn-sh = "noctalia msg panel-toggle launcher";
 	  "Mod+S".spawn-sh = "noctalia msg panel-toggle control-center";
 	  "Mod+W".spawn = [ "firefox" ];
-	  "Mod+N".spawn = [ "loaf" ];
+	  "Mod+N".spawn = [ "nautilus" ];
 
-          "Super+Alt+L".spawn-sh = "qylock-lock clockwork/orbital";	
+          "Super+Alt+L".spawn-sh = "noctalia msg session lock";	
 	  
           "XF86AudioRaiseVolume" = _: { props.allow-when-locked = true; content.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; };
 	  "XF86AudioLowerVolume" = _: { props.allow-when-locked = true; content.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; };

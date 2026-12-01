@@ -8,15 +8,15 @@
       self.nixosModules.niri
       self.nixosModules.noctalia
       self.nixosModules.budgie
-      self.nixosModules.mango
       self.nixosModules.cetch
-      self.nixosModules.loaf
     ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.kernelPackages = pkgs.linuxPackages_zen;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  
+  services.xserver.displayManager.lightdm.enable = false;
 
   # Desbloquea límites de potencia para GPUs AMD (descoméntalo si tu gráfica es AMD)
   # boot.kernelParams = [ "amdgpu.ppfeaturemask=0xffffffff" ];
@@ -128,10 +128,10 @@
    librewolf
    mangohud
    jetbrains.idea
-   jetbrains.clion
-   jetbrains.rider
    xdg-desktop-portal
-  
+   protonup-qt
+
+   dracula-icon-theme
    mapscii
    figlet
    lavat
@@ -164,7 +164,15 @@
    gst_all_1.gst-plugins-good
   ];
 
-  programs.dconf.enable = true;   # para que guarde preferencias/bookmarks
+  programs.dconf.profiles.user.databases = [
+    {
+      settings."org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+        icon-theme = "Dracula";
+      };
+    }
+  ];
+
   services.gvfs.enable = true;    # para papelera, montar USBs, etc — antes lo daba gnome gratis
 
   programs.nix-ld.enable = true;
@@ -173,6 +181,10 @@
     libx11 libxtst libxxf86vm libxi libxrender libxext
     gtk3 glib pango cairo gdk-pixbuf atk
     libGL freetype fontconfig zlib
+    alsa-lib
+    systemd
+    libxkbcommon
+    libxcb
   ]);
 
   programs.appimage = {
@@ -202,29 +214,6 @@
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   systemd.user.targets.graphical-session.enable = true;
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
-  
-  services.displayManager.sddm.enable = true;
-  services.displayManager.sddm.wayland.enable = true;
-  services.displayManager.sddm.settings = {
-   General = {
-     GreeterEnvironment = "XCURSOR_THEME=Qogir,XCURSOR_SIZE=24";
-    };
-   Theme = {
-     CursorTheme = "Qogir";
-     CursorSize = "24";
-    };
-  };
-
-  programs.qylock = {
-    enable = true;
-    theme = "clockwork/orbital";
-    themeOptions = {
-      clockwork.orbital = {
-        themeMode = "dark";       # o "light"
-        enableWindup = true;
-      };
-    };
-  };
 
   services.smartd = {
     enable = true;
@@ -235,6 +224,15 @@
       ];
     };
 
+  services.usbmuxd.enable = true;
+
+  security.wrappers.btop = {
+    owner = "root";
+    group = "root";
+    capabilities = "cap_perfmon+ep";
+    source = "${pkgs.btop}/bin/btop";
+  };
+  
   nix.settings.experimental-features = [ "nix-command" "flakes" ]; 
   nix.settings.extra-substituters = [ "https://noctalia.cachix.org" ];
   nix.settings.extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
