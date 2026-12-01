@@ -94,14 +94,6 @@ nix flake update nixpkgs
 3. Adjust or remove the `hardware.nvidia` block. The PRIME bus IDs are specific to my laptop; you can find yours with `lspci`.
 4. In `configuration.nix`, change the user (`flauros`), hostname, time zone and locale, and review the machine-specific bits such as the RAPL power-limit service and the `smartd` device.
 
-## 📸 Screenshots
-
-<!-- Add your screenshots here, for example:
-![Desktop](./screenshots/desktop.png)
--->
-
-*Coming soon.*
-
 ## 🙏 Credits
 
 - [niri](https://github.com/niri-wm/niri) by YaLTeR
